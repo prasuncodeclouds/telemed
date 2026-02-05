@@ -16,6 +16,11 @@
             <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
             Settings
           </a>
+          <div class="sb-sidenav-menu-heading">Manage Questionnaire</div>
+          <a class="nav-link @if(Route::currentRouteName()=='patient.questionnaire') {{'active'}} @endif" href="{{ route('patient.questionnaire') }}">
+            <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+            Questionnaire
+          </a>
           {{-- @if($admin && $admin->role === 'admin')
           <div class="sb-sidenav-menu-heading">Manage User</div>
           <a class="nav-link collapsed @if(Route::currentRouteName()=='admin.add-user' || Route::currentRouteName()=='admin.user' || Route::currentRouteName()=='admin.edit-user') {{'active'}} @endif" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayoutssubadmin" aria-expanded="false" aria-controls="collapseLayouts">
@@ -30,7 +35,7 @@
             </nav>
           </div>
           @endif --}}
-          <div class="sb-sidenav-menu-heading">Manage Cahtegory</div>
+          {{-- <div class="sb-sidenav-menu-heading">Manage Cahtegory</div>
           <a class="nav-link collapsed @if(Route::currentRouteName()=='admin.add-category' || Route::currentRouteName()=='admin.category' || Route::currentRouteName()=='admin.edit-category') {{'active'}} @endif" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts" aria-expanded="false" aria-controls="collapseLayouts">
             <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
             Category
@@ -64,8 +69,8 @@
           </a>
           <div class="collapse @if(Route::currentRouteName()=='admin.add-cms' || Route::currentRouteName()=='admin.cmslist' || Route::currentRouteName()=='admin.edit-cms') {{'show'}} @endif" id="collapseLayoutsCMS" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
             <nav class="sb-sidenav-menu-nested nav">
-              <a class="nav-link @if(Route::currentRouteName()=='admin.add-cms') {{'active'}} @endif" href="{{-- route('admin.add-cms') --}}">Add CMS</a>
-              <a class="nav-link @if(Route::currentRouteName()=='admin.cmslist' || Route::currentRouteName()=='admin.edit-cms') {{'active'}} @endif" href="{{-- route('admin.cmslist') --}}">View CMS</a>
+              <a class="nav-link @if(Route::currentRouteName()=='admin.add-cms') {{'active'}} @endif" href="{{ route('admin.add-cms') }}">Add CMS</a>
+              <a class="nav-link @if(Route::currentRouteName()=='admin.cmslist' || Route::currentRouteName()=='admin.edit-cms') {{'active'}} @endif" href="{{ route('admin.cmslist') }}">View CMS</a>
             </nav>
           </div>
           <div class="sb-sidenav-menu-heading">Manage Photo Gallery</div>
@@ -76,10 +81,10 @@
           </a>
           <div class="collapse @if(Route::currentRouteName()=='admin.add-photogallery' || Route::currentRouteName()=='admin.photogallerylist' || Route::currentRouteName()=='admin.edit-photogallery') {{'show'}} @endif" id="collapseLayoutsPhotoGallery" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
             <nav class="sb-sidenav-menu-nested nav">
-              <a class="nav-link @if(Route::currentRouteName()=='admin.add-photogallery') {{'active'}} @endif" href="{{-- route('admin.add-photogallery') --}}">Add Photo Gallery</a>
-              <a class="nav-link @if(Route::currentRouteName()=='admin.photogallerylist' || Route::currentRouteName()=='admin.edit-photogallery') {{'active'}} @endif" href="{{-- route('admin.photogallerylist') --}}">View Photo Gallery</a>
+              <a class="nav-link @if(Route::currentRouteName()=='admin.add-photogallery') {{'active'}} @endif" href="{{ route('admin.add-photogallery') }}">Add Photo Gallery</a>
+              <a class="nav-link @if(Route::currentRouteName()=='admin.photogallerylist' || Route::currentRouteName()=='admin.edit-photogallery') {{'active'}} @endif" href="{{ route('admin.photogallerylist') }}">View Photo Gallery</a>
             </nav>
-          </div>
+          </div>--}}
           <!-- <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePages" aria-expanded="false" aria-controls="collapsePages">
                       <div class="sb-nav-link-icon"><i class="fas fa-book-open"></i></div>
                       Pages

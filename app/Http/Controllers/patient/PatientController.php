@@ -4,7 +4,7 @@ namespace App\Http\Controllers\patient;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\User;
+use App\Models\{User,Questionnaire,Question,PatientQuestionAnswer};
 
 use Auth;
 use Redirect;
@@ -13,6 +13,7 @@ use Hash;
 
 class PatientController extends Controller
 {
+  private $data = [];
   public function index(Request $request)
   {
     //dd('test patient');
@@ -122,4 +123,51 @@ class PatientController extends Controller
       return Redirect::Route('patient.dashboard');
     }
   }
+  public function questionnaire()
+  {
+    $this->data['page_title'] = 'Patient | Questionnaire';
+    $this->data['panel_title'] = 'Patient Questionnaire';
+    $this->data['questionnaire'] = Questionnaire::get();
+
+    return view('patient.questionnaire.index', $this->data);
+  }
+  public function questionnairePost(Request $request)
+  {
+    //dd($request->all());
+    $request->validate([
+        'questionnaire_id' => 'required|exists:questionnaires,id',
+    ]);
+
+    $questionnaire = Questionnaire::findOrFail($request->questionnaire_id);
+
+    // dd([
+    //     'questionnaire_id' => $questionnaire->id,
+    //     'questionnaire' => $questionnaire->title,
+    // ]);
+    $loginUserId = Auth::guard('patient')->user()->id;
+    PatientQuestionAnswer::create([
+        'patient_id' => $loginUserId,
+        'questionarie_id' => $questionnaire->id,
+        'questionarie' => $questionnaire->title,
+    ]);
+    return redirect()->route('patient.question')
+        ->with('success', 'Questionnaire started successfully.');
+  }
+  public function question(Request $request)
+  {
+    $this->data['page_title'] = 'Patient | Question';
+    $this->data['panel_title'] = 'Patient Question';
+
+    $loginUserId = Auth::guard('patient')->user()->id;
+    $lastQuestionnaireId = PatientQuestionAnswer::where('patient_id', $loginUserId)
+    ->orderBy('created_at', 'desc')
+    ->first()
+    ?->questionarie_id;
+    //dd($lastQuestionnaireId);
+    $this->data['questions'] = Question::where('questionnaire_id', $lastQuestionnaireId)
+    ->orderBy('step_order', 'asc')
+    ->get();
+    //dd($this->data['questions']);
+    return view('patient.question.index', $this->data);
+  }   
 }

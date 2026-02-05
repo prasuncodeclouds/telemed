@@ -4,7 +4,7 @@ namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\User;
+use App\Models\{User,Doctor,Patient, MedicinePartner};
 
 use Auth;
 use Redirect;
@@ -72,10 +72,25 @@ class SubadminController extends Controller
     $input['name']=$request->first_name." ".$request->last_name;
     $input['role']=$request->usertype;
     //dd($input);
-
+    //dd($request->usertype);
     $user = User::create($input);
     //$user->assignRole($request->input('roles'));
-
+    //dd($user);
+    if($request->usertype=='doctor'){
+      Doctor::create([
+        'user_id'=>$user->id
+      ]);
+    }
+    if($request->usertype=='patient'){
+      Patient::create([
+        'user_id'=>$user->id
+      ]);
+    }
+    if($request->usertype=='medicine_partner'){
+      MedicinePartner::create([
+        'user_id'=>$user->id
+      ]);
+    }
     return redirect()->route('admin.user')
       ->with('success', 'User created successfully.');
   }

@@ -1,5 +1,5 @@
 @php
-    $admin = Auth::guard('admin')->user();
+$admin = Auth::guard('admin')->user();
 @endphp
 <div id="layoutSidenav">
   <div id="layoutSidenav_nav">
@@ -29,20 +29,85 @@
               <a class="nav-link @if(Route::currentRouteName()=='admin.user') {{'active'}} @endif" href="{{ route('admin.user') }}">User List</a>
             </nav>
           </div>
-          @endif 
-          <div class="sb-sidenav-menu-heading">Manage Cahtegory</div>
+          @endif
+          {{--<div class="sb-sidenav-menu-heading">Manage Cahtegory</div>
           <a class="nav-link collapsed @if(Route::currentRouteName()=='admin.add-category' || Route::currentRouteName()=='admin.category' || Route::currentRouteName()=='admin.edit-category') {{'active'}} @endif" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts" aria-expanded="false" aria-controls="collapseLayouts">
-            <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
-            Category
-            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+          <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
+          Category
+          <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
           </a>
           <div class="collapse @if(Route::currentRouteName()=='admin.add-category' || Route::currentRouteName()=='admin.category' || Route::currentRouteName()=='admin.edit-category') {{'show'}} @endif" id="collapseLayouts" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
             <nav class="sb-sidenav-menu-nested nav">
               <a class="nav-link @if(Route::currentRouteName()=='admin.add-category') {{'active'}} @endif" href="{{ route('admin.add-category') }}">Add Category</a>
               <a class="nav-link @if(Route::currentRouteName()=='admin.category' || Route::currentRouteName()=='admin.edit-category') {{'active'}} @endif" href="{{ url('admin/category') }}">View Category</a>
             </nav>
+          </div>--}}
+
+          <div class="sb-sidenav-menu-heading">Manage Medicine Category</div>
+          <a class="nav-link collapsed @if(Route::currentRouteName()=='admin.add-medicine-category' || Route::currentRouteName()=='admin.medicine-category' || Route::currentRouteName()=='admin.edit-medicine-category') {{'active'}} @endif" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayoutsMedicineCategory" aria-expanded="false" aria-controls="collapseLayouts">
+            <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
+            Medicine Category
+            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+          </a>
+          <div class="collapse @if(Route::currentRouteName()=='admin.add-medicine-category' || Route::currentRouteName()=='admin.medicine-category' || Route::currentRouteName()=='admin.edit-medicine-category') {{'show'}} @endif" id="collapseLayoutsMedicineCategory" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
+            <nav class="sb-sidenav-menu-nested nav">
+              <a class="nav-link @if(Route::currentRouteName()=='admin.add-medicine-category') {{'active'}} @endif" href="{{ route('admin.add-medicine-category') }}">Add Medicine Category</a>
+              <a class="nav-link @if(Route::currentRouteName()=='admin.medicine-category' || Route::currentRouteName()=='admin.edit-medicine-category') {{'active'}} @endif" href="{{ url('admin/medicine-category') }}">View Medicine Category</a>
+            </nav>
           </div>
 
+          <div class="sb-sidenav-menu-heading">Manage Medicine</div>
+          <a class="nav-link collapsed @if(Route::currentRouteName()=='admin.add-medicine' || Route::currentRouteName()=='admin.medicine' || Route::currentRouteName()=='admin.edit-medicine') {{'active'}} @endif" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayoutsMedicines" aria-expanded="false" aria-controls="collapseLayouts">
+            <div class="sb-nav-link-icon"><i class="fas fa-pills"></i></div>
+            Medicine
+            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+          </a>
+          <div class="collapse @if(Route::currentRouteName()=='admin.add-medicine' || Route::currentRouteName()=='admin.medicine' || Route::currentRouteName()=='admin.edit-medicine') {{'show'}} @endif" id="collapseLayoutsMedicines" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
+            <nav class="sb-sidenav-menu-nested nav">
+              <a class="nav-link @if(Route::currentRouteName()=='admin.add-medicine') {{'active'}} @endif" href="{{ route('admin.add-medicine') }}">Add Medicine</a>
+              <a class="nav-link @if(Route::currentRouteName()=='admin.medicine' || Route::currentRouteName()=='admin.edit-medicine') {{'active'}} @endif" href="{{ route('admin.medicine') }}">View Medicine</a>
+            </nav>
+          </div>
+
+          <div class="sb-sidenav-menu-heading">Manage Questionnaire</div>
+          <a class="nav-link collapsed @if(Route::currentRouteName()=='admin.add-questionnaire' || Route::currentRouteName()=='admin.questionnaire' || Route::currentRouteName()=='admin.edit-questionnaire') {{'active'}} @endif" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayoutsQuestionnaire" aria-expanded="false" aria-controls="collapseLayouts">
+            <div class="sb-nav-link-icon"><i class="fas fa-question-circle"></i></div>
+            Questionnaire
+            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+          </a>
+          <div class="collapse @if(Route::currentRouteName()=='admin.add-questionnaire' || Route::currentRouteName()=='admin.questionnaire' || Route::currentRouteName()=='admin.edit-questionnaire') {{'show'}} @endif" id="collapseLayoutsQuestionnaire" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
+            <nav class="sb-sidenav-menu-nested nav">
+              <a class="nav-link @if(Route::currentRouteName()=='admin.add-questionnaire') {{'active'}} @endif" href="{{ route('admin.add-questionnaire') }}">Add Questionnaire</a>
+              <a class="nav-link @if(Route::currentRouteName()=='admin.questionnaire' || Route::currentRouteName()=='admin.edit-questionnaire') {{'active'}} @endif" href="{{ route('admin.questionnaire') }}">View Questionnaire</a>
+            </nav>
+          </div>
+
+          <div class="sb-sidenav-menu-heading">Manage Question</div>
+          <a class="nav-link collapsed @if(Route::currentRouteName()=='admin.add-question' || Route::currentRouteName()=='admin.question' || Route::currentRouteName()=='admin.edit-question') {{'active'}} @endif" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayoutsQuestion" aria-expanded="false" aria-controls="collapseLayouts">
+            <div class="sb-nav-link-icon"><i class="fas fa-comments"></i></div>
+            Question
+            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+          </a>
+          <div class="collapse @if(Route::currentRouteName()=='admin.add-question' || Route::currentRouteName()=='admin.question' || Route::currentRouteName()=='admin.edit-question') {{'show'}} @endif" id="collapseLayoutsQuestion" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
+            <nav class="sb-sidenav-menu-nested nav">
+              <a class="nav-link @if(Route::currentRouteName()=='admin.add-question') {{'active'}} @endif" href="{{ route('admin.add-question') }}">Add Question</a>
+              <a class="nav-link @if(Route::currentRouteName()=='admin.question' || Route::currentRouteName()=='admin.edit-question') {{'active'}} @endif" href="{{ route('admin.question') }}">View Question</a>
+            </nav>
+          </div>
+
+          <div class="sb-sidenav-menu-heading">Manage Answer</div>
+          <a class="nav-link collapsed @if(Route::currentRouteName()=='admin.add-answer' || Route::currentRouteName()=='admin.answer' || Route::currentRouteName()=='admin.edit-answer') {{'active'}} @endif" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayoutsAnswer" aria-expanded="false" aria-controls="collapseLayouts">
+            <div class="sb-nav-link-icon"><i class="fas fa-check-circle"></i></div>
+            Answer
+            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+          </a>
+          <div class="collapse @if(Route::currentRouteName()=='admin.add-answer' || Route::currentRouteName()=='admin.answer' || Route::currentRouteName()=='admin.edit-answer') {{'show'}} @endif" id="collapseLayoutsAnswer" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
+            <nav class="sb-sidenav-menu-nested nav">
+              <a class="nav-link @if(Route::currentRouteName()=='admin.add-answer') {{'active'}} @endif" href="{{ route('admin.add-answer') }}">Add Answer</a>
+              <a class="nav-link @if(Route::currentRouteName()=='admin.answer' || Route::currentRouteName()=='admin.edit-answer') {{'active'}} @endif" href="{{ route('admin.answer') }}">View Answer</a>
+            </nav>
+          </div>
+          {{--
           <div class="sb-sidenav-menu-heading">Manage Product</div>
           <a class="nav-link collapsed @if(Route::currentRouteName()=='admin.add-product' || Route::currentRouteName()=='admin.product' || Route::currentRouteName()=='admin.edit-product') {{'active'}} @endif" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayoutsProduct" aria-expanded="false" aria-controls="collapseLayouts">
             <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
@@ -55,7 +120,7 @@
               <a class="nav-link @if(Route::currentRouteName()=='admin.product' || Route::currentRouteName()=='admin.edit-product') {{'active'}} @endif" href="{{ url('admin/product') }}">View Product</a>
             </nav>
           </div>
-
+          
           <div class="sb-sidenav-menu-heading">Manage CMS</div>
           <a class="nav-link collapsed @if(Route::currentRouteName()=='admin.add-cms' || Route::currentRouteName()=='admin.cmslist' || Route::currentRouteName()=='admin.edit-cms') {{'active'}} @endif" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayoutsCMS" aria-expanded="false" aria-controls="collapseLayouts">
             <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
@@ -64,10 +129,11 @@
           </a>
           <div class="collapse @if(Route::currentRouteName()=='admin.add-cms' || Route::currentRouteName()=='admin.cmslist' || Route::currentRouteName()=='admin.edit-cms') {{'show'}} @endif" id="collapseLayoutsCMS" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
             <nav class="sb-sidenav-menu-nested nav">
-              <a class="nav-link @if(Route::currentRouteName()=='admin.add-cms') {{'active'}} @endif" href="{{-- route('admin.add-cms') --}}">Add CMS</a>
-              <a class="nav-link @if(Route::currentRouteName()=='admin.cmslist' || Route::currentRouteName()=='admin.edit-cms') {{'active'}} @endif" href="{{-- route('admin.cmslist') --}}">View CMS</a>
+              <a class="nav-link @if(Route::currentRouteName()=='admin.add-cms') {{'active'}} @endif" href="{{route('admin.add-cms') }}">Add CMS</a>
+              <a class="nav-link @if(Route::currentRouteName()=='admin.cmslist' || Route::currentRouteName()=='admin.edit-cms') {{'active'}} @endif" href="{{ route('admin.cmslist') }}">View CMS</a>
             </nav>
           </div>
+          
           <div class="sb-sidenav-menu-heading">Manage Photo Gallery</div>
           <a class="nav-link collapsed @if(Route::currentRouteName()=='admin.add-photogallery' || Route::currentRouteName()=='admin.photogallerylist' || Route::currentRouteName()=='admin.edit-photogallery') {{'active'}} @endif" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayoutsPhotoGallery" aria-expanded="false" aria-controls="collapseLayouts">
             <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
@@ -76,11 +142,12 @@
           </a>
           <div class="collapse @if(Route::currentRouteName()=='admin.add-photogallery' || Route::currentRouteName()=='admin.photogallerylist' || Route::currentRouteName()=='admin.edit-photogallery') {{'show'}} @endif" id="collapseLayoutsPhotoGallery" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
             <nav class="sb-sidenav-menu-nested nav">
-              <a class="nav-link @if(Route::currentRouteName()=='admin.add-photogallery') {{'active'}} @endif" href="{{-- route('admin.add-photogallery') --}}">Add Photo Gallery</a>
-              <a class="nav-link @if(Route::currentRouteName()=='admin.photogallerylist' || Route::currentRouteName()=='admin.edit-photogallery') {{'active'}} @endif" href="{{-- route('admin.photogallerylist') --}}">View Photo Gallery</a>
+              <a class="nav-link @if(Route::currentRouteName()=='admin.add-photogallery') {{'active'}} @endif" href="{{ route('admin.add-photogallery') }}">Add Photo Gallery</a>
+              <a class="nav-link @if(Route::currentRouteName()=='admin.photogallerylist' || Route::currentRouteName()=='admin.edit-photogallery') {{'active'}} @endif" href="{{ route('admin.photogallerylist') }}">View Photo Gallery</a>
             </nav>
           </div>
-          <!-- <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePages" aria-expanded="false" aria-controls="collapsePages">
+          --}} 
+           <!-- <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePages" aria-expanded="false" aria-controls="collapsePages">
                       <div class="sb-nav-link-icon"><i class="fas fa-book-open"></i></div>
                       Pages
                       <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
@@ -124,7 +191,7 @@
       </div>
       <div class="sb-sidenav-footer">
         <div class="small">Logged in as:</div>
-        Start Bootstrap
+        Admin User 
       </div>
     </nav>
   </div>

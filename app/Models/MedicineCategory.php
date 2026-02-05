@@ -11,18 +11,14 @@ class MedicineCategory extends Model
 
   protected $table = 'medicine_categories';
   protected $fillable = [
-    'medicine_partner_id',
+    'user_id',
     'name',
     'status'
   ];
 
-  public function medicinePartner()
+  public function user()
   {
-    return $this->belongsTo(
-      MedicinePartner::class,
-      'medicine_partner_id',
-      'id'
-    );
+    return $this->belongsTo(User::class, 'user_id');
   }
   public function medicines()
   {
@@ -32,4 +28,24 @@ class MedicineCategory extends Model
       'id'
     );
   }
+  // public function medicinePartner()
+  // {
+  //   return $this->belongsTo(
+  //     User::class,
+  //     'medicine_partner_id',
+  //     'id'
+  //   )->where('role', 'medicine_partner');
+  // }
+  
+  /**
+   * Category → Medicine Partner User
+   */
+  // public function medicinePartner()
+  // {
+  //   return $this->belongsTo(
+  //     User::class,
+  //     'medicine_partner_id',
+  //     'id'
+  //   )->where('role', 'medicine_partner');
+  // }
 }

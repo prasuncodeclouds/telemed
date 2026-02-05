@@ -9,6 +9,11 @@ use App\Http\Controllers\admin\CategoryController;
 use App\Http\Controllers\admin\ProductController;
 use App\Http\Controllers\doctor\DoctorController;
 use App\Http\Controllers\patient\PatientController;
+use App\Http\Controllers\admin\MedicineCategoryController;
+use App\Http\Controllers\admin\MedicineController;
+use App\Http\Controllers\admin\QuestionnaireController;
+use App\Http\Controllers\admin\QuestionController;
+use App\Http\Controllers\admin\AnswerController;
 
 Route::get('/', function () {
   return view('welcome');
@@ -49,6 +54,55 @@ Route::group(["prefix" => "admin", "namespace" => "admin", 'as' => 'admin.'], fu
     Route::put('/update-category/{category_id}', [CategoryController::class, 'update'])->name('update.put');
     Route::get('/delete-category/{category_id}', [CategoryController::class, 'delete'])->name('delete');
     Route::get('/reset-category-status/{encryptCode}', [CategoryController::class, 'resetCategoryStatus'])->name('reset-category-status');
+
+    //Medicine Category
+    Route::get('/medicine-category', [MedicineCategoryController::class, 'index'])->name('medicine-category');
+    Route::get('/add-medicine-category', [MedicineCategoryController::class, 'create'])->name('add-medicine-category');
+    Route::post('/add-medicine-category', [MedicineCategoryController::class, 'store'])->name('add-medicine-category.post');
+    Route::get('/edit-medicine-category/{medicine_category_id}', [MedicineCategoryController::class, 'edit'])->name('edit-medicine-category');
+    Route::put('/update-medicine-category/{medicine_category_id}', [MedicineCategoryController::class, 'update'])->name('update.put.medicine-category');
+    Route::get('/delete-medicine-category/{medicine_category_id}', [MedicineCategoryController::class, 'delete'])->name('delete.medicine-category');
+    Route::get('/reset-medicine-category-status/{encryptCode}', [MedicineCategoryController::class, 'resetMedicineCategoryStatus'])->name('reset-medicine-category-status');
+
+    //Medicine
+    Route::get('/medicine', [MedicineController::class, 'index'])->name('medicine');
+    Route::get('/add-medicine', [MedicineController::class, 'create'])->name('add-medicine');
+    Route::post('/add-medicine', [MedicineController::class, 'store'])->name('add-medicine.post');
+    Route::get('/show-medicine/{medicine_id}', [MedicineController::class, 'show'])->name('show-medicine');
+    Route::get('/edit-medicine/{medicine_id}', [MedicineController::class, 'edit'])->name('edit-medicine');
+    Route::put('/update-medicine/{medicine_id}', [MedicineController::class, 'update'])->name('update.put.medicine');
+    Route::get('/delete-medicine/{medicine_id}', [MedicineController::class, 'delete'])->name('delete.medicine');
+    Route::get('/reset-medicine-status/{encryptCode}', [MedicineController::class, 'resetMedicineStatus'])->name('reset-medicine-status');
+    Route::get('/get-medicine-categories/{partner_id}', [MedicineController::class, 'getMedicineCategories'])->name('get-medicine-categories');
+
+    //Questionnaire
+    Route::get('/questionnaire', [QuestionnaireController::class, 'index'])->name('questionnaire');
+    Route::get('/add-questionnaire', [QuestionnaireController::class, 'create'])->name('add-questionnaire');
+    Route::post('/add-questionnaire', [QuestionnaireController::class, 'store'])->name('add-questionnaire.post');
+    Route::get('/edit-questionnaire/{questionnaire_id}', [QuestionnaireController::class, 'edit'])->name('edit-questionnaire');
+    Route::put('/update-questionnaire/{questionnaire_id}', [QuestionnaireController::class, 'update'])->name('update.put.questionnaire');
+    Route::get('/delete-questionnaire/{questionnaire_id}', [QuestionnaireController::class, 'delete'])->name('delete.questionnaire');
+    Route::get('/reset-questionnaire-status/{encryptCode}', [QuestionnaireController::class, 'resetQuestionnaireStatus'])->name('reset-questionnaire-status');
+
+    //Question
+    Route::get('/question', [QuestionController::class, 'index'])->name('question');
+    Route::get('/add-question', [QuestionController::class, 'create'])->name('add-question');
+    Route::post('/add-question', [QuestionController::class, 'store'])->name('add-question.post');
+    Route::get('/show-question/{question_id}', [QuestionController::class, 'show'])->name('show-question');
+    Route::get('/edit-question/{question_id}', [QuestionController::class, 'edit'])->name('edit-question');
+    Route::put('/update-question/{question_id}', [QuestionController::class, 'update'])->name('update.put.question');
+    Route::get('/delete-question/{question_id}', [QuestionController::class, 'delete'])->name('delete.question');
+    Route::get('/reset-question-status/{encryptCode}', [QuestionController::class, 'resetQuestionStatus'])->name('reset-question-status');
+
+    //Answer
+    Route::get('/answer', [AnswerController::class, 'index'])->name('answer');
+    Route::get('/add-answer', [AnswerController::class, 'create'])->name('add-answer');
+    Route::post('/add-answer', [AnswerController::class, 'store'])->name('add-answer.post');
+    Route::get('/show-answer/{answer_id}', [AnswerController::class, 'show'])->name('show-answer');
+    Route::get('/edit-answer/{answer_id}', [AnswerController::class, 'edit'])->name('edit-answer');
+    Route::put('/update-answer/{answer_id}', [AnswerController::class, 'update'])->name('update.put.answer');
+    Route::get('/delete-answer/{answer_id}', [AnswerController::class, 'delete'])->name('delete.answer');
+    Route::get('/reset-answer-status/{encryptCode}', [AnswerController::class, 'resetAnswerStatus'])->name('reset-answer-status');
 
     //product
     Route::get('/product', [ProductController::class, 'index'])->name('product');
@@ -97,6 +151,8 @@ Route::group(["prefix" => "patient", "namespace" => "patient", 'as' => 'patient.
     //   Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
     //   Route::post('/post-settings', [SettingsController::class, 'postSettings'])->name('post-settings');
     //   Route::post('/settings-social', [SettingsController::class, 'postSettingsSocial'])->name('post-settings-social');
-
+    Route::get('/questionnaire', [PatientController::class, 'questionnaire'])->name('questionnaire');
+    Route::post('/questionnaire', [PatientController::class, 'questionnairePost'])->name('questionnaire.post');
+    Route::get('/question', [PatientController::class, 'question'])->name('question');
   });
 });

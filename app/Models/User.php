@@ -60,10 +60,45 @@ class User extends Authenticatable
   }
   public function medicinePartner()
   {
-    return $this->hasOne(MedicinePartner::class);
+    return $this->hasOne(MedicinePartner::class, 'user_id', 'id');
   }
   public function patient()
   {
     return $this->hasOne(Patient::class);
+  }
+  /**
+   * User → Medicine Categories (via medicine_partner)
+   */
+  // public function medicineCategories()
+  // {
+  //   return $this->hasMany(
+  //     MedicineCategory::class,
+  //     'medicine_partner_id',
+  //     'id'
+  //   );
+  // }
+
+  // public function medicineCategories()
+  // {
+  //   return $this->hasManyThrough(
+  //     MedicineCategory::class,
+  //     MedicinePartner::class,
+  //     'user_id', // Foreign key on MedicinePartner table...
+  //     'medicine_partner_id', // Foreign key on MedicineCategory table...
+  //     'id', // Local key on User table...
+  //     'id' // Local key on MedicinePartner table...
+  //   );
+  // }
+  public function medicineCategories()
+  {
+    return $this->hasMany(MedicineCategory::class, 'user_id');
+  }
+  public function medicines()
+  {
+    return $this->hasMany(Medicine::class, 'medicine_partner_id');
+  }
+  public function questionAnswers()
+  {
+    return $this->hasMany(PatientQuestionAnswer::class, 'patient_id');
   }
 }
