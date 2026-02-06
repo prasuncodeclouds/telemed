@@ -1,25 +1,26 @@
 @php
-    $admin = Auth::guard('admin')->user();
+    $patient = Auth::guard('patient')->user();
+    $patientName = $patient->name;
 @endphp
 <div id="layoutSidenav">
   <div id="layoutSidenav_nav">
     <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
       <div class="sb-sidenav-menu">
         <div class="nav">
-          <div class="sb-sidenav-menu-heading">Dashboard</div>
+          {{--<div class="sb-sidenav-menu-heading">Dashboard</div>
           <a class="nav-link @if(Route::currentRouteName()=='patient.dashboard') {{'active'}} @endif" href="{{ route('patient.dashboard') }}">
             <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
             Dashboard
-          </a>
+          </a>--}}
           <div class="sb-sidenav-menu-heading">Manage Settings</div>
           <a class="nav-link @if(Route::currentRouteName()=='patient.settings') {{'active'}} @endif" href="{{-- route('patient.settings') --}}">
             <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
             Settings
           </a>
-          <div class="sb-sidenav-menu-heading">Manage Questionnaire</div>
-          <a class="nav-link @if(Route::currentRouteName()=='patient.questionnaire') {{'active'}} @endif" href="{{ route('patient.questionnaire') }}">
+          <div class="sb-sidenav-menu-heading">Manage Question </div>
+          <a class="nav-link @if(Route::currentRouteName()=='patient.basicQuestion') {{'active'}} @endif" href="{{ route('patient.basicQuestion') }}">
             <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
-            Questionnaire
+            Question
           </a>
           {{-- @if($admin && $admin->role === 'admin')
           <div class="sb-sidenav-menu-heading">Manage User</div>
@@ -129,7 +130,7 @@
       </div>
       <div class="sb-sidenav-footer">
         <div class="small">Logged in as:</div>
-        Start Bootstrap
+        Patient  ({{ $patientName }})
       </div>
     </nav>
   </div>

@@ -151,8 +151,13 @@ Route::group(["prefix" => "patient", "namespace" => "patient", 'as' => 'patient.
     //   Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
     //   Route::post('/post-settings', [SettingsController::class, 'postSettings'])->name('post-settings');
     //   Route::post('/settings-social', [SettingsController::class, 'postSettingsSocial'])->name('post-settings-social');
+    Route::get('/basicQuestion', [PatientController::class, 'basicQuestion'])->name('basicQuestion');
+    Route::post('/basicQuestion', [PatientController::class, 'basicQuestionPost'])->name('basicQuestion.post');
     Route::get('/questionnaire', [PatientController::class, 'questionnaire'])->name('questionnaire');
     Route::post('/questionnaire', [PatientController::class, 'questionnairePost'])->name('questionnaire.post');
     Route::get('/question', [PatientController::class, 'question'])->name('question');
+    Route::post('/question', [PatientController::class, 'questionPost'])->name('question.post');
+    Route::get('/answer', [PatientController::class, 'answer'])->name('answer');
+    Route::post('/answer', [PatientController::class, 'answerPost'])->name('answer.post');
   });
 });

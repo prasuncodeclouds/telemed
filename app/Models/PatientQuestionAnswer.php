@@ -13,6 +13,10 @@ class PatientQuestionAnswer extends Model
 
   protected $fillable = [
     'patient_id',
+    'gender',
+    'age',
+    'weight',
+    'height',
     'questionarie_id',
     'questionarie',
     'question_id',

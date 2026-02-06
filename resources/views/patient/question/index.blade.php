@@ -1,9 +1,9 @@
 @extends('patient.layouts.after-login-layout')
 @section('unique-content')
 <div class="container-fluid px-4">
-  <h1 class="mt-4">Questionnaire</h1>
+  <h1 class="mt-4">Question</h1>
   <ol class="breadcrumb mb-4">
-    <li class="breadcrumb-item active">Questionnaire</li>
+    <li class="breadcrumb-item active">Question</li>
   </ol>
   <style>
     body {
@@ -71,13 +71,13 @@
     <p class="text-muted mb-4">Select the one that matters most to you</p>
 
     <!-- Form -->
-    <form action="{{ route('patient.questionnaire.post') }}" method="POST">
+    <form action="{{ route('patient.question.post') }}" method="POST">
       @csrf
 
-      @foreach($questionnaire as $question)
+      @foreach($questions as $question)
       <label class="goal-option">
-        <input type="radio" name="questionnaire_id" value="{{ $question->id }}">
-        <span>{{ $question->title }}</span>
+        <input type="radio" name="question_id" value="{{ $question->id }}">
+        <span>{{ $question->question_text }}</span>
       </label>
       @endforeach
 

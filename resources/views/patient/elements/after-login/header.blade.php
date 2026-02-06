@@ -1,3 +1,7 @@
+@php
+    $patient = Auth::guard('patient')->user();
+    $patientName = $patient->name;
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 
@@ -23,7 +27,7 @@
 <body class="sb-nav-fixed">
   <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
     <!-- Navbar Brand-->
-    <a class="navbar-brand ps-3" href="{{ route('patient.dashboard') }}">Start Bootstrap</a>
+    <a class="navbar-brand ps-3" href="{{ route('patient.dashboard') }}">Patient  ({{ $patientName }})</a>
     <!-- Sidebar Toggle-->
     <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i class="fas fa-bars"></i></button>
     <!-- Navbar Search-->
