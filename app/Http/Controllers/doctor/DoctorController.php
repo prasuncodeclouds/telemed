@@ -4,7 +4,7 @@ namespace App\Http\Controllers\doctor;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\User;
+use App\Models\{User, Order, Question, Medicine};
 
 use Auth;
 use Redirect;
@@ -13,6 +13,7 @@ use Hash;
 
 class DoctorController extends Controller
 {
+  private $data = [];
   public function index(Request $request)
   {
     //dd('test doctor');
@@ -121,5 +122,33 @@ class DoctorController extends Controller
     } else {
       return Redirect::Route('doctor.dashboard');
     }
+  }
+  public function doctorApproval()
+  {
+    $this->data['page_title'] = 'Doctor | Doctor Approval';
+    $this->data['panel_title'] = 'Doctor Approval';
+    $loginUserId = Auth::guard('doctor')->user()->id;
+    //dd($loginUserId);
+    $this->data['orders'] = Order::with('patient')->where('doctor_id', $loginUserId)->get();
+    //dd($this->data['orders']);
+    return view('doctor.doctorApproval.index', $this->data);
+  }
+  public function changeApprovedStatus(Request $request)
+  {
+    $response['has_error'] = 1;
+    $response['msg'] = "Something went wrong. Please try again later.";
+
+    $approvalId = decrypt($request->encryptCode);
+    //dd($approvalId);
+    $orderObj = Order::findOrFail($approvalId);
+    $updateStatus = $orderObj->doctor_approval == 'pending' ? 'approved' : 'pending';
+    $orderObj->doctor_approval = $updateStatus;
+    $saveResponse = $orderObj->save();
+    if ($saveResponse) {
+      $response['has_error'] = 0;
+      $response['msg'] = "Approval status changed successfully.";
+    }
+
+    return $response;
   }
 }

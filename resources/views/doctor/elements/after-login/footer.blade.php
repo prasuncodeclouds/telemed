@@ -240,6 +240,55 @@
             }
           });
       });
+      $(document).on('click', '.changeApprovalStatus', function(e) {
+        e.preventDefault();
+        let redirectUrl = $(this).data('redirect-url');
+        //console.log(redirectUrl);
+        //return false;
+        var btnId = $(this).attr('id');
+        swal({
+            title: "Are you sure?",
+            text: "Do you want to change the status?",
+            icon: "warning",
+            buttons: true,
+            dangerMode: true,
+          })
+          .then((trueResponse) => {
+            if (trueResponse) {
+              $.ajax({
+                url: redirectUrl,
+                cache: false,
+                success: function(response) {
+
+                  if (response.has_error == 0) {
+                    // $(document).toastr('create', {
+                    //   class: 'bg-info',
+                    //   title: 'Success',
+                    //   body: response.msg,
+                    //   delay: 3000,
+                    //   autohide: true
+                    // })
+                    toastr.success('Succressfuuly changed status.', {
+                      timeOut: 3000
+                    })
+                    if ($('#' + btnId).hasClass('btn-warning')) {
+                      $('#' + btnId).removeClass('btn-warning');
+                      $('#' + btnId).addClass('btn-success');
+                      $('#' + btnId).html('Approved');
+                      $('#' + btnId).prop('disabled', true);
+                    } else {
+                      $('#' + btnId).removeClass('btn-success');
+                      $('#' + btnId).addClass('btn-warning');
+                      $('#' + btnId).html('Need To Approval');
+                    }
+                  } else {
+                    alert('Something went wrong ');
+                  }
+                }
+              });
+            }
+          });
+      });
       $(document).on('click', '.delete-alert-user', function(e) {
         e.preventDefault();
         var redirectUrl = $(this).data('redirect-url');

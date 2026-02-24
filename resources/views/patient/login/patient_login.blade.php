@@ -71,9 +71,9 @@
                     </div>
                   </form>
                 </div>
-                <!-- <div class="card-footer text-center py-3">
-                                        <div class="small"><a href="{{-- route('admin.register') --}}">Need an account? Sign up!</a></div>
-                                    </div> -->
+                <div class="card-footer text-center py-3">
+                      <a href="{{ route('home') }}" class="btn btn-primary">Back to Home</a>
+                </div>
               </div>
             </div>
           </div>

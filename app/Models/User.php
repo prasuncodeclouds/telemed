@@ -101,8 +101,14 @@ class User extends Authenticatable
   {
     return $this->hasMany(PatientQuestionAnswer::class, 'patient_id');
   }
+  // Orders where user is PATIENT
   public function orders()
   {
     return $this->hasMany(Order::class, 'patient_id');
+  }
+  // Orders where user is DOCTOR
+  public function doctorOrders()
+  {
+    return $this->hasMany(Order::class, 'doctor_id');
   }
 }

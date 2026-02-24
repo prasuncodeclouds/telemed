@@ -4,8 +4,9 @@ namespace App\Http\Controllers\patient;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\{User, Questionnaire, Question,Answer, PatientQuestionAnswer};
-
+use App\Models\{User, Questionnaire, Question,Answer, PatientQuestionAnswer, Medicine, Order, OrderItem};
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\DB;
 use Auth;
 use Redirect;
 use Validator;
@@ -291,7 +292,157 @@ class PatientController extends Controller
       ->where('patient_id', $loginUserId)
       ->update($payload);
 
-    return redirect()->route('patient.dashboard')
+    return redirect()->route('patient.medicine')
       ->with('success', 'Answer saved successfully.');
+  }
+  public function medicine(Request $request)
+  {
+    $medicines = Medicine::all(); // fetch all medicines
+    $page_title = 'Medicines';
+    return view('patient.medicine.index', compact('medicines', 'page_title'));
+  }
+  public function checkout(Medicine $medicine)
+  {
+    $page_title = 'Checkout';
+    return view('patient.medicine.checkout', compact('medicine', 'page_title'));
+  }
+  public function submit(Request $request)
+  {
+    //dd($request->all());
+    //echo $request->product_id;//die;
+    $request->validate([
+      //'product_key'    => 'required',
+      'ship_fname'     => 'required',
+      'ship_lname'     => 'required',
+      'email'          => 'required|email',
+      'ship_address1'  => 'required',
+      'ship_city'      => 'required',
+      'ship_state'     => 'required',
+      'ship_country'   => 'required',
+      'ship_zipcode'   => 'required',
+      'card_number'    => 'required',
+      'card_exp_month' => 'required|numeric',
+      'card_exp_year'  => 'required|numeric',
+      'card_cvv'       => 'required|numeric',
+    ]);
+
+
+    // Get product from config
+    $products = config('products');
+    $productId = (int) $request->product_id;
+    //dd($products);
+    $product = $products[$productId] ?? null;
+    //print_r( $product);die;
+    // abort_unless($product, 400);
+    //dd($products);
+    // -----------------------
+    // STEP 1: CREATE ORDER
+    // -----------------------
+    $orderPayload = [
+      "connection_id" => config('services.vrio.connection_id'),
+      "campaign_id"   => config('services.vrio.campaign_id'),
+      "email"         => $request->email,
+      "phone"         => auth()->guard('patient')->user()->phone ?? '0000000000',
+      "ip_address"    => $request->ip(),
+      "user_agent"    => $request->userAgent(),
+      "offers"        => [
+        [
+          "offer_id" => $product['offer_id'],
+          "order_offer_quantity" => 1
+        ]
+      ],
+      "bill_fname"    => $request->ship_fname,
+      "bill_lname"    => $request->ship_lname,
+      "bill_address1" => $request->ship_address1,
+      "bill_city"     => $request->ship_city,
+      "bill_state"    => $request->ship_state,
+      "bill_zipcode"  => $request->ship_zipcode,
+      "bill_country"  => strtoupper($request->ship_country),
+      "ship_fname"    => $request->ship_fname,
+      "ship_lname"    => $request->ship_lname,
+      "ship_address1" => $request->ship_address1,
+      "ship_city"     => $request->ship_city,
+      "ship_state"    => $request->ship_state,
+      "ship_zipcode"  => $request->ship_zipcode,
+      "ship_country"  => strtoupper($request->ship_country),
+      "same_address"  => true,
+    ];
+
+    //dd($orderPayload);
+
+    $orderResponse = Http::withHeaders([
+      'X-Api-Key' => config('services.vrio.key'),
+    ])->post(config('services.vrio.url'), $orderPayload);
+
+    $order = $orderResponse->json();
+
+    //dd($order);
+
+    if (empty($order['order_id'])) {
+      return back()->with('error', $order['message'] ?? json_encode($order));
+    }
+
+    $orderId = $order['order_id'];
+
+    // -----------------------
+    // STEP 2: PROCESS PAYMENT
+    // -----------------------
+    $paymentPayload = [
+      "payment_method_id" => 5, // Visa
+      "card_type_id"      => 1,
+      "card_number"       => $request->card_number,
+      "card_exp_month"    => (int) $request->card_exp_month,
+      "card_exp_year"     => (int) $request->card_exp_year,
+      "card_cvv"          => $request->card_cvv,
+    ];
+
+    $paymentResponse = Http::withHeaders([
+      'X-Api-Key' => config('services.vrio.key'),
+    ])->post(config('services.vrio.url') . "/$orderId/process", $paymentPayload);
+
+    $payment = $paymentResponse->json();
+
+    //dd($payment);
+
+    if (!isset($payment['response_code'])) {
+      return back()->with('error', 'Invalid payment response: ' . json_encode($payment));
+    }
+    $medicine = Medicine::findOrFail($request->product_id);
+    DB::transaction(function () use ($payment, $request) {
+
+      // Create Order
+      $order = Order::create([
+        'patient_id'     => Auth::guard('patient')->id(),          // logged-in patient
+        'doctor_id'      => 2,                 // or assign if exists
+        'total_amount'   => $payment['transaction_total'],     // server price
+        'payment_status' => 'success',               // or pending
+        'order_status'   => 'approved',          // your logic
+        'vrio_order_id'  => $payment['order_id'], //  IMPORTANT
+      ]);
+
+      // Create Order Item
+      OrderItem::create([
+        'order_id'    => $order->id,
+        'medicine_id' => $request->product_id,
+        'quantity'    => 1,
+        'price'       => $payment['transaction_total'],
+      ]);
+    });
+
+    //  print_r($payment);die;
+    // -----------------------
+    // STEP 3: HANDLE RESPONSE
+    // -----------------------
+    return match ($payment['response_code']) {
+      100 => redirect()
+        ->route('patient.thankyou', ['orderId' => $orderId])
+        ->with('success', 'Payment approved! Order ID: ' . $orderId),
+
+      101 => redirect($payment['redirect_url']), // 3DS Secure
+
+      200 => back()->with('error', $payment['message'] ?? 'Payment declined'),
+
+      default => back()->with('error', 'Unknown payment response'),
+    };
   }
 }

@@ -17,6 +17,11 @@
             <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
             Settings
           </a>
+          <div class="sb-sidenav-menu-heading">Manage Doctor Approval</div>
+          <a class="nav-link @if(Route::currentRouteName()=='doctor.doctorApproval') {{'active'}} @endif" href="{{ route('doctor.doctorApproval') }}">
+            <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+            Doctor Approval
+          </a>
           {{-- @if($admin && $admin->role === 'admin')
           <div class="sb-sidenav-menu-heading">Manage User</div>
           <a class="nav-link collapsed @if(Route::currentRouteName()=='admin.add-user' || Route::currentRouteName()=='admin.user' || Route::currentRouteName()=='admin.edit-user') {{'active'}} @endif" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayoutssubadmin" aria-expanded="false" aria-controls="collapseLayouts">

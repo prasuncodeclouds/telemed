@@ -17,7 +17,7 @@ use App\Http\Controllers\admin\AnswerController;
 
 Route::get('/', function () {
   return view('welcome');
-});
+})->name('home');
 
 Route::get('/dashboard', function () {
   return view('dashboard');
@@ -136,7 +136,8 @@ Route::group(["prefix" => "doctor", "namespace" => "doctor", 'as' => 'doctor.'],
     //   Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
     //   Route::post('/post-settings', [SettingsController::class, 'postSettings'])->name('post-settings');
     //   Route::post('/settings-social', [SettingsController::class, 'postSettingsSocial'])->name('post-settings-social');
-
+    Route::get('/doctorApproval', [DoctorController::class, 'doctorApproval'])->name('doctorApproval');
+    Route::get('/change-approved-status/{encryptCode}', [DoctorController::class, 'changeApprovedStatus'])->name('change-approved-status');
   });
 });
 
@@ -159,5 +160,13 @@ Route::group(["prefix" => "patient", "namespace" => "patient", 'as' => 'patient.
     Route::post('/question', [PatientController::class, 'questionPost'])->name('question.post');
     Route::get('/answer', [PatientController::class, 'answer'])->name('answer');
     Route::post('/answer', [PatientController::class, 'answerPost'])->name('answer.post');
+
+    //Nilanjan - Medicine order routes
+    Route::get('/medicine', [PatientController::class, 'medicine'])->name('medicine');
+    Route::get('/checkout/{medicine}',[PatientController::class, 'checkout'])->name('checkout');
+    Route::post('/submit',[PatientController::class, 'submit'])->name('submit');
+    Route::get('/thank-you/{orderId}', function ($orderId) {
+    return view('patient.thankyou', ['orderId' => $orderId,'page_title'=>'']);
+    })->name('thankyou');
   });
 });

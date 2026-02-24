@@ -21,9 +21,13 @@ class Order extends Model
     return $this->belongsTo(User::class, 'patient_id');
   }
 
+  // public function doctor()
+  // {
+  //   return $this->belongsTo(Doctor::class);
+  // }
   public function doctor()
   {
-    return $this->belongsTo(Doctor::class);
+    return $this->belongsTo(User::class, 'doctor_id');
   }
   public function items()
   {
