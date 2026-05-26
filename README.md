@@ -57,3 +57,27 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+
+=================================================================================================================================
+VRIO Details:
+
+VRIO_API_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6ImFkbWluIiwib3JnYW5pemF0aW9uIjoiY29kZWNsb3Vkcy52cmlvIiwiaWQiOiI2MjY5NzZmNy1jMjU0LTQwNGMtYTE0Yi03ZWJjYTYxYzM3MWMiLCJpYXQiOjE3Njg4MjAwMTEsImF1ZCI6InVybjp2cmlvOmFwaTp1c2VyIiwiaXNzIjoidXJuOnZyaW86YXBpOmF1dGhlbnRpY2F0b3IiLCJzdWIiOiJ1cm46dnJpbzphcGk6NDMifQ.u4ii5n9qHeKB38fzOfXmSDT9S-GB0VP2ZFHr_omSdms
+VRIO_API_URL=https://api.vrio.app/orders
+VRIO_CONNECTION_ID=1
+VRIO_CAMPAIGN_ID=83
+
+Address: Bayone, New Jersey, 07002.
+Card Details: 1444 4444 4444 4440 
+Expiry: 05/28 CVV: 456
+
+==================================================================================================================================
+Patient Login Details:
+
+ID: 6, Email: test456@codeclouds.in, Password: 12345678
+
+----------------------------------------------------------------------------------------------------------------------------------
+Doctor Login Details:
+
+ID: 2, Email: test24@codeclouds.in, Password: 12345678
+==================================================================================================================================
